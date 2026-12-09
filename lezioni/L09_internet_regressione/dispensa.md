@@ -7,6 +7,7 @@
 - Caricare dati pubblicati online, direttamente dall'indirizzo web
 - Capire cosa rappresenta ogni riga di un dataset che non hai preparato tu
 - Leggere un CSV all'italiana (punto e virgola, virgola decimale)
+- Chiedere dati a un'API con una richiesta GET o POST e leggerne la risposta
 - Stimare una regressione lineare e leggerne i risultati principali
 
 ## Dati da internet
@@ -35,6 +36,44 @@ Vantaggio: rilanci il notebook e hai i dati aggiornati. Rischio: i dati cambiano
 Ogni dataset serio ha una **descrizione delle colonne** (codebook): unità di misura, fonte, definizioni. Leggila prima di usare i dati. E chiediti sempre: cosa rappresenta una riga? Un paese in un anno? O anche un continente, un gruppo di paesi, il mondo intero?
 
 Sono le stesse domande della L2, su dati che non hai preparato tu.
+
+## Le API: dati su richiesta
+
+Un'**API** è un sito fatto per essere interrogato da un programma invece che da una persona. Le chiedi un dato con una **richiesta**, e lei risponde.
+
+```
+https://api.frankfurter.dev   /v1/latest   ?from=EUR&to=USD
+        indirizzo              endpoint       parametri
+```
+
+- **GET** chiede un dato: i parametri stanno nell'indirizzo. È quello che fa il browser, e anche `read_csv(url)`.
+- **POST** manda dati da elaborare (un modulo, una domanda a Gemini): viaggiano nel corpo della richiesta, non nell'indirizzo.
+
+La risposta ha un **codice di stato** (`200` tutto bene, `404` indirizzo sbagliato, `429` troppe richieste) e un contenuto, quasi sempre in formato **JSON**: dizionari dentro dizionari.
+
+```python
+import requests
+
+r = requests.get("https://api.coinbase.com/v2/prices/BTC-EUR/spot", timeout=10)
+print(r.status_code)                       # 200
+prezzo = float(r.json()["data"]["amount"]) # il JSON arriva come testo: serve float()
+```
+
+Se l'API risponde con un CSV, come quella della Banca centrale europea, si passa il testo della risposta a `read_csv` tramite `io.StringIO`:
+
+```python
+import io
+
+url = "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A"
+parametri = {"format": "csvdata", "startPeriod": "2025-01-01"}
+r = requests.get(url, params=parametri, timeout=10)
+print(r.url)        # requests ha aggiunto i parametri all'indirizzo
+cambio = pd.read_csv(io.StringIO(r.text))
+```
+
+Come si costruisce l'indirizzo (dataset `EXR`, chiave `D.USD.EUR.SP00.A`, parametri) lo spiega la [documentazione dell'API della BCE](https://data.ecb.europa.eu/help/api/data), con molti [esempi pronti](https://data.ecb.europa.eu/help/api/data-examples). Nel notebook c'è una guida passo passo.
+
+Molte API chiedono una **chiave** personale: è come una password, non va mai scritta in un notebook condiviso. Il codice delle demo è in fondo al notebook della lezione.
 
 ## Una regressione
 
