@@ -75,7 +75,8 @@ Le soluzioni sono disponibili dopo la lezione, ma leggerle prima ti toglie l'uni
 
 ## Compito a casa
 
-- **Il mini-progetto finale**, in gruppi da 3: istruzioni e criteri nel notebook dell'E12. Avete tempo fino all'ultimo incontro, in cui ogni gruppo presenta il suo lavoro in circa 10 minuti. Prima delle feste c'è uno sportello facoltativo su Zoom per chi è bloccato.
+- **Lo script sul tuo computer**: l'esercizio a casa in fondo al notebook (VS Code, ambiente virtuale, `pip install -r requirements.txt`). Fallo prima di iniziare il mini-progetto.
+- **Il mini-progetto finale**, individuale: istruzioni e criteri nel notebook dell'E12. Avete tempo fino all'ultimo incontro, in cui ognuno presenta il suo lavoro in massimo 5 minuti, con massimo 3 slide. Prima delle feste c'è uno sportello facoltativo su Zoom per chi è bloccato.
 
 ## Per approfondire
 
